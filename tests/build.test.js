@@ -322,3 +322,11 @@ test('llms.txt and llms-full.txt: every keyword page, plain text only, noindex p
   assert.ok(full.includes('# Personal Trainer Banyumas'));
   assert.ok(out['llms.txt'].includes('llms-full.txt') && out['llms.txt'].includes('## Tanya jawab singkat'));
 });
+
+test('sync-prices: engine answer {ok, data} and the old bare answer both work; a refusal throws', () => {
+  const { unwrap } = require('../tools/sync-prices.js');
+  const list = { categories: [], packages: [] };
+  assert.equal(unwrap({ ok: true, data: list, v: 1 }), list);
+  assert.equal(unwrap(list), list);
+  assert.throws(() => unwrap({ ok: false, error: 'x' }), /Server: x/);
+});

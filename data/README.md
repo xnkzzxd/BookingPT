@@ -1,6 +1,6 @@
 # Data halaman statis
 
-- `paket.json` **jangan diedit tangan**. Isinya cermin dari Google Sheet (Pengaturan → Paket & Harga di panel).
+- `paket.json` **jangan diedit tangan**. Isinya cermin dari mesin XNK (panel coach → Pengaturan → Paket & Harga), diambil `tools/sync-prices.js` tiap 6 jam.
   GitHub Action `Sinkron harga` mengambilnya dari `/exec?view=prices` lalu membangun ulang `/harga`.
 - `kelas.json` diisi manual. Setiap kelas:
 

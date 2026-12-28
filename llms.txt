@@ -23,28 +23,23 @@
 
 ### Student
 
-- Student Basic: Rp 250.000, 4 sesi, 1 Bulan
-- Student Plus: Rp 450.000, 8 sesi, 1 Bulan
-- Student Pro: Rp 500.000, 12 sesi, 1 Bulan
-- 1 Sesi: Rp 75.000, 1 sesi, 1 Bulan
+- Student Plus: Rp 700.000, 8 sesi, 1 Bulan
+- Student Pro: Rp 900.000, 12 sesi, 1 Bulan
+- 1 Sesi: Rp 100.000, 1 sesi, 1 Bulan
 
 ### College
 
-- Mahasiswa Session Only: Rp 250.000, 4 sesi, 1 Bulan
-- Mahasiswa Session Only: Rp 450.000, 8 sesi, 1 Bulan
 - Mahasiswa Paket Pelatihan Core: Rp 400.000, 4 sesi, 1 Bulan
 - Mahasiswa Paket Pelatihan Core: Rp 700.000, 8 sesi, 1 Bulan
 - Mahasiswa Paket Pelatihan Core: Rp 900.000, 12 sesi, 1 Bulan
-- 1 Sesi: Rp 75.000, 1 sesi, 1 Bulan
+- 1 Sesi: Rp 100.000, 1 sesi, 1 Bulan
 
 ### Regular
 
-- Umum Session Only: Rp 350.000, 4 sesi, 1 Bulan
-- Umum Session Only: Rp 650.000, 8 sesi, 1 Bulan
 - Umum Paket Pelatihan Core: Rp 500.000, 4 sesi, 1 Bulan
 - Umum Paket Pelatihan Core: Rp 900.000, 8 sesi, 1 Bulan
 - Umum Paket Pelatihan Core: Rp 1.200.000, 12 sesi, 1 Bulan
-- 1 Sesi: Rp 75.000, 1 sesi, 1 Bulan
+- 1 Sesi: Rp 100.000, 1 sesi, 1 Bulan
 
 ### Premium
 
@@ -52,9 +47,8 @@
 - Mahasiswa Pelatihan Penuh Premium: Rp 1.200.000, 12 sesi, 1 Bulan
 - Umum Pelatihan Penuh Premium: Rp 1.100.000, 8 sesi, 1 Bulan
 - Umum Pelatihan Penuh Premium: Rp 1.500.000, 12 sesi, 1 Bulan
-- 1 Sesi: Rp 75.000, 1 sesi, 1 Bulan
-- Meal Plan Only: Rp 400.000, unlimited, 1 Bulan
-- Meal Plan + Konsultasi Gizi: Rp 1.200.000, 1 sesi, 1 Bulan
+- 1 Sesi: Rp 200.000, 1 sesi, 1 Bulan
+- Meal Plan + Konsultasi Gizi: Rp 1.500.000, 4 sesi, 1 Bulan
 
 ### Core
 
@@ -81,14 +75,14 @@
 
 ## Tanya jawab singkat
 
-- **Berapa tarif personal trainer di Purwokerto?** Tarif mengikuti paket latihan, mulai dari Rp 75.000. Ada paket pelajar, mahasiswa, umum, dan premium. Semua harga tercantum di halaman harga, tanpa biaya tersembunyi.
+- **Berapa tarif personal trainer di Purwokerto?** Tarif mengikuti paket latihan, mulai dari Rp 100.000. Ada paket pelajar, mahasiswa, umum, dan premium. Semua harga tercantum di halaman harga, tanpa biaya tersembunyi.
 - **Apakah ada sesi trial gratis di Purwokerto?** Ada. Calon klien baru mendapat 1 sesi trial gratis untuk merasakan latihan bersama coach sebelum memutuskan memilih paket.
 - **Saya pemula dan belum pernah ke gym. Apakah cocok?** Cocok. Program dirancang untuk semua level, dari pemula total sampai atlet. Intensitas dan kompleksitas latihan disesuaikan dengan kemampuanmu.
 - **Apakah ada PT gym di Banyumas?** Ada. Coach Jizdan adalah personal trainer (PT gym) di Kabupaten Banyumas. Sesi tatap muka berlangsung di Wellness Gym, Jl. Jatisari No.24, Karangmiri, Sumampir, Purwokerto Utara, Kabupaten Banyumas, atau coach datang ke rumahmu.
 - **Apakah coach gym bisa datang ke Sokaraja atau Baturraden?** Bisa. Coach melayani home visit di Sokaraja, Baturraden, dan sekitar Purwokerto. Jadwal dan lokasi dikonfirmasi lewat WhatsApp sebelum sesi.
-- **Berapa harga personal trainer di Banyumas?** Harga mengikuti paket, mulai dari Rp 75.000. Ada paket pelajar, mahasiswa, umum, dan premium, semuanya tercantum di halaman harga.
+- **Berapa harga personal trainer di Banyumas?** Harga mengikuti paket, mulai dari Rp 100.000. Ada paket pelajar, mahasiswa, umum, dan premium, semuanya tercantum di halaman harga.
 - **Apakah personal trainer bisa datang ke rumah?** Bisa. Coach Jizdan melayani personal training ke rumah (home visit) di Purwokerto, Sokaraja, Baturraden, sekitar Kabupaten Banyumas, dan Banjarnegara. Area dan jadwal dikonfirmasi lewat WhatsApp sebelum sesi.
 - **Apakah saya harus punya alat gym di rumah?** Tidak harus. Program disesuaikan dengan ruang dan alat yang ada, termasuk latihan dengan berat badan sendiri. Kalau kamu punya alat seperti dumbel atau resistance band, program akan memakainya.
-- **Berapa harga personal trainer ke rumah?** Harga dasar mengikuti paket di halaman harga (mulai dari Rp 75.000). Untuk home visit, ada tidaknya biaya transport tergantung jarak dan dikonfirmasi lebih dulu lewat WhatsApp, jadi tidak ada biaya kejutan.
+- **Berapa harga personal trainer ke rumah?** Harga dasar mengikuti paket di halaman harga (mulai dari Rp 100.000). Untuk home visit, ada tidaknya biaya transport tergantung jarak dan dikonfirmasi lebih dulu lewat WhatsApp, jadi tidak ada biaya kejutan.
 
 Isi lengkap semua halaman: https://xnkbooking.my.id/llms-full.txt

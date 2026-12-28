@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T21:33:17.065Z",
+  "updatedAt": "2026-12-28T06:36:40.174Z",
   "categories": [
     {
       "id": "student",
@@ -24,25 +24,10 @@
   ],
   "packages": [
     {
-      "id": "STUDENT_BASIC",
-      "namaPaket": "Student Basic",
-      "kategori": "student",
-      "harga": 250000,
-      "jumlahSesi": 4,
-      "durasi": "1 Bulan",
-      "deskripsi": "Paket pelajar untuk memulai latihan dengan biaya terjangkau",
-      "benefit": [
-        "Pendampingan latihan",
-        "Koreksi teknik",
-        "Penjelasan gerakan"
-      ],
-      "aktif": true
-    },
-    {
       "id": "STUDENT_PLUS",
       "namaPaket": "Student Plus",
       "kategori": "student",
-      "harga": 450000,
+      "harga": 700000,
       "jumlahSesi": 8,
       "durasi": "1 Bulan",
       "deskripsi": "Paket pelajar dengan frekuensi latihan lebih tinggi",
@@ -57,7 +42,7 @@
       "id": "STUDENT_PRO",
       "namaPaket": "Student Pro",
       "kategori": "student",
-      "harga": 500000,
+      "harga": 900000,
       "jumlahSesi": 12,
       "durasi": "1 Bulan",
       "deskripsi": "Paket pelajar untuk progres latihan yang lebih optimal",
@@ -72,42 +57,12 @@
       "id": "STUDENT_1S",
       "namaPaket": "1 Sesi",
       "kategori": "student",
-      "harga": 75000,
+      "harga": 100000,
       "jumlahSesi": 1,
       "durasi": "1 Bulan",
       "deskripsi": "Hanya Pendampingan 1 Sesi",
       "benefit": [
         "Didampingi 1-on-1 sampai selesai"
-      ],
-      "aktif": true
-    },
-    {
-      "id": "PT001",
-      "namaPaket": "Mahasiswa Session Only",
-      "kategori": "college",
-      "harga": 250000,
-      "jumlahSesi": 4,
-      "durasi": "1 Bulan",
-      "deskripsi": "Sesi latihan fleksibel, simpel, hemat tanpa komitmen program",
-      "benefit": [
-        "Pendampingan latihan",
-        "Koreksi teknik",
-        "Penjelasan gerakan"
-      ],
-      "aktif": true
-    },
-    {
-      "id": "PT002",
-      "namaPaket": "Mahasiswa Session Only",
-      "kategori": "college",
-      "harga": 450000,
-      "jumlahSesi": 8,
-      "durasi": "1 Bulan",
-      "deskripsi": "Sesi latihan fleksibel, simpel, hemat tanpa komitmen program",
-      "benefit": [
-        "Pendampingan latihan",
-        "Koreksi teknik",
-        "Penjelasan gerakan"
       ],
       "aktif": true
     },
@@ -163,42 +118,12 @@
       "id": "PT_1S",
       "namaPaket": "1 Sesi",
       "kategori": "college",
-      "harga": 75000,
+      "harga": 100000,
       "jumlahSesi": 1,
       "durasi": "1 Bulan",
       "deskripsi": "Hanya Pendampingan 1 Sesi",
       "benefit": [
         "Didampingi 1-on-1 sampai selesai"
-      ],
-      "aktif": true
-    },
-    {
-      "id": "PT003",
-      "namaPaket": "Umum Session Only",
-      "kategori": "regular",
-      "harga": 350000,
-      "jumlahSesi": 4,
-      "durasi": "1 Bulan",
-      "deskripsi": "Sesi latihan fleksibel, simpel, hemat tanpa komitmen program",
-      "benefit": [
-        "Pendampingan latihan",
-        "Koreksi teknik",
-        "Penjelasan gerakan"
-      ],
-      "aktif": true
-    },
-    {
-      "id": "PT004",
-      "namaPaket": "Umum Session Only",
-      "kategori": "regular",
-      "harga": 650000,
-      "jumlahSesi": 8,
-      "durasi": "1 Bulan",
-      "deskripsi": "Sesi latihan fleksibel, simpel, hemat tanpa komitmen program",
-      "benefit": [
-        "Pendampingan latihan",
-        "Koreksi teknik",
-        "Penjelasan gerakan"
       ],
       "aktif": true
     },
@@ -254,7 +179,7 @@
       "id": "PT_1SR",
       "namaPaket": "1 Sesi",
       "kategori": "regular",
-      "harga": 75000,
+      "harga": 100000,
       "jumlahSesi": 1,
       "durasi": "1 Bulan",
       "deskripsi": "Hanya Pendampingan 1 Sesi",
@@ -331,27 +256,14 @@
       "id": "PT_1SP",
       "namaPaket": "1 Sesi",
       "kategori": "premium",
-      "harga": 75000,
+      "harga": 200000,
       "jumlahSesi": 1,
       "durasi": "1 Bulan",
-      "deskripsi": "Hanya Pendampingan 1 Sesi",
+      "deskripsi": "Pendampingan 1-on-1\nPengukuran Antopometri\nAnalisis Kondisi Tubuh",
       "benefit": [
-        "Didampingi 1-on-1 sampai selesai"
-      ],
-      "aktif": true
-    },
-    {
-      "id": "PKG-20261126-V4AI",
-      "namaPaket": "Meal Plan Only",
-      "kategori": "premium",
-      "harga": 400000,
-      "jumlahSesi": "",
-      "durasi": "1 Bulan",
-      "deskripsi": "",
-      "benefit": [
-        "Meal Plan 1 Bulan",
-        "Adaptif",
-        "Fleksibel"
+        "Didampingi 1-on-1 sampai selesai",
+        "Analisis Kondisi Tubuh",
+        "Pengukuran Antopometri"
       ],
       "aktif": true
     },
@@ -359,8 +271,8 @@
       "id": "PKG-20261126-SSW1",
       "namaPaket": "Meal Plan + Konsultasi Gizi",
       "kategori": "premium",
-      "harga": 1200000,
-      "jumlahSesi": 1,
+      "harga": 1500000,
+      "jumlahSesi": 4,
       "durasi": "1 Bulan",
       "deskripsi": "",
       "benefit": [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:36:40.174Z",
+  "updatedAt": "2026-12-28T22:29:26.191Z",
   "categories": [
     {
       "id": "student",
@@ -185,6 +185,27 @@
       "deskripsi": "Hanya Pendampingan 1 Sesi",
       "benefit": [
         "Didampingi 1-on-1 sampai selesai"
+      ],
+      "aktif": true
+    },
+    {
+      "id": "PKG-20261228-NV2M",
+      "namaPaket": "START STRONG 2027",
+      "kategori": "premium",
+      "harga": 1350000,
+      "jumlahSesi": 12,
+      "durasi": "1 Bulan",
+      "deskripsi": "Mulai latihan tanpa harus merasa bingung.",
+      "benefit": [
+        "Personalized workout program.",
+        "Workout tracking via XNK Coach.",
+        "Meal plan.",
+        "Nutrition consultation.",
+        "Body measurement.",
+        "Weekly progress evaluation.",
+        "Online consultation.",
+        "Personal monitoring.",
+        "Pendampingan latihan mandiri."
       ],
       "aktif": true
     },

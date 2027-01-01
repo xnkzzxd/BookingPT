@@ -8,7 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { CITIES, WHY, STEPS, PROGRAM_TEXT, ONLINE, HOME, PROGRAM_PAGES, ALIASES, COACH_FULL_NAME, COACH_BIO, COACH_YEARS, COACH_SOURCES, TRUST_FAQ } = require('./seo-content.js');
+const { CITIES, WHY, STEPS, PROGRAM_TEXT, ONLINE, HOME, PROGRAM_PAGES, ALIASES, COACH_FULL_NAME, COACH_BIO, COACH_YEARS, COACH_RECORD, COACH_CERTS, COACH_SOURCES, TRUST_FAQ } = require('./seo-content.js');
 
 const ROOT = path.join(__dirname, '..');
 const BASE = 'https://xnkbooking.my.id';
@@ -140,7 +140,7 @@ function businessLd(paket, kelas, lokasi) {
       '@type': 'Person', '@id': BASE + '/#coach', name: 'Yandura Jizdan', legalName: COACH_FULL_NAME, alternateName: ['Coach Yandura Jizdan', COACH, 'Jizdan'], jobTitle: 'Personal Trainer', url: BASE + '/tentang/', image: BASE + '/img/hero-normal.webp',
       knowsAbout: PROGRAMS.concat(['Personal training', 'Latihan beban', 'Penurunan berat badan', 'Pencak silat', 'Pendidikan jasmani']), sameAs: [INSTAGRAM, MAKER_URL],
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Jenderal Soedirman', sameAs: 'https://www.unsoed.ac.id/' },
-      award: 'Juara 2 Senam Virtual UMPP 2023, kategori grup putra (aerobik lagu bebas)',
+      award: COACH_RECORD,
       subjectOf: COACH_SOURCES.map(x => ({ '@type': 'WebPage', name: x.name, url: x.url }))
     },
     makesOffer: PROGRAMS.map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, url: BASE + '/program/' + PROGRAM_SLUG[n] + '/' } }))
@@ -513,7 +513,8 @@ function buildTentang(paket, kelas) {
     '<p class="lead">Personal trainer di ' + areasText(AREAS, true) + ': di gym, ke rumah, atau online. Klien memanggilnya Coach Jizdan.</p>' +
     '<div class="hero-actions"><a class="btn btn-dark" href="' + BOOK_URL + '">Booking trial gratis' + ARROW + '</a><a class="btn btn-line" href="/harga/">Lihat harga</a></div></div>' +
     '<figure class="about-ph"><img src="/img/hero-cutout.webp" width="795" height="1041" alt="Coach Yandura Jizdan, personal trainer Purwokerto"></figure></div></section>' +
-    coachBlock('Pengalaman', 'Dari atlet ke personal trainer', '<dl class="years">' + COACH_YEARS.map(y => '<div><dt>' + y[0] + '</dt><dd>' + esc(y[1]) + '</dd></div>').join('') + '</dl>',
+    coachBlock('Pengalaman', 'Dari atlet ke personal trainer', '<dl class="years">' + COACH_YEARS.map(y => '<div><dt>' + y[0] + '</dt><dd>' + esc(y[1]) + '</dd></div>').join('') + '</dl>' +
+      '<h3 class="h3">Prestasi dan sertifikat</h3>' + checkList(COACH_RECORD.concat(COACH_CERTS)),
       '<p class="links-row"><a href="' + MAKER_URL + '">Coach Yandura Jizdan, pembuat XNK Coach</a><a href="' + INSTAGRAM + '" rel="noopener">Instagram @jiz.dan</a></p>') +
     '<section class="sec sec-paket"><div class="wrap"><p class="eyebrow">Lokasi</p><h2 class="h2 h2-sm">Di mana latihan berlangsung</h2>' + where + '</div></section>' +
     '<section class="sec sec-paket"><div class="wrap"><p class="eyebrow">Kontak</p><h2 class="h2 h2-sm">Hubungi langsung</h2><div class="prose">' +

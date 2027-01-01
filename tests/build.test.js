@@ -185,7 +185,8 @@ test('coach: bio and both source links on city, online and home pages; Person JS
   const person = jsonLd(out['index.html']).find(b => b['@type'] === 'ProfessionalService').founder;
   assert.equal(person.legalName, 'Yandura Jizdan Hasya Husnayain');
   assert.equal(person.alumniOf.name, 'Universitas Jenderal Soedirman');
-  assert.match(person.award, /Juara 2 Senam Virtual UMPP 2023/);
+  assert.ok(person.award.some(a => /Juara 2 Senam Virtual UMPP 2023/.test(a)));
+  assert.ok(person.award.includes('Juara nasional pencak silat'));
   assert.equal(person.subjectOf.length, 2);
   assert.ok(person.sameAs.includes('https://www.instagram.com/jiz.dan/'));
 });

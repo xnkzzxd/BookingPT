@@ -122,15 +122,19 @@ const ONLINE = {
 // Credentials come from the owner's confirmation and the two public articles below. Do not go beyond them.
 const COACH_FULL_NAME = 'Yandura Jizdan Hasya Husnayain';
 const COACH_BIO = [
-  'Coach Yandura Jizdan (' + COACH_FULL_NAME + ') berlatar belakang pendidikan jasmani di Universitas Jenderal Soedirman (UNSOED), Purwokerto.',
-  'Pada 2023 ia memimpin tim UNSOED meraih Juara 2 (runner-up 1) Senam Virtual UMPP, kategori grup putra (aerobik lagu bebas).',
+  'Coach Yandura Jizdan (' + COACH_FULL_NAME + ') menjadi atlet sejak 2009 sampai kuliah, dan bertanding dari tingkat daerah, nasional, sampai internasional.',
+  'Ia juara nasional pencak silat dan senam aerobik, dengan latar belakang pendidikan jasmani di Universitas Jenderal Soedirman (UNSOED), Purwokerto.',
+  'Ia pernah melatih pencak silat di UNSOED dan menjadi head coach Lab Fitness Fakultas Ilmu Kesehatan.',
   'Ia guru pendidikan jasmani dan pelatih pencak silat bersertifikat, dengan pengalaman melatih pemula, pelajar, mahasiswa, pekerja kantoran, hingga atlet.'
 ];
+// Track record as the owner states it in his coach profile and on xnkproduction.web.id (confirmed in the XNK brand file). No event name or year that he has not given.
+const COACH_RECORD = ['Juara nasional pencak silat', 'Juara nasional senam aerobik', 'Juara 2 Senam Virtual UMPP 2023, grup putra (ketua tim)', 'Juara 2 dan Juara Harapan 1 Senam Virtual UNY 2023 (ketua tim)'];
+const COACH_CERTS = ['Pelatih pencak silat tingkat kabupaten', 'Juri atletik nasional level 1'];
 // Years as the owner states them on xnkproduction.web.id and in the XNK brand file.
 const COACH_YEARS = [
-  ['2009', 'Mulai berlatih dan bertanding sebagai atlet'],
+  ['2009', 'Mulai bertanding sebagai atlet pencak silat'],
   ['2022', 'Pelatih pencak silat, kuliah Pendidikan Jasmani UNSOED'],
-  ['2023', 'Ketua tim, Juara 2 Senam Virtual UMPP'],
+  ['2023', 'Ketua tim senam UNSOED, Juara 2 di UMPP dan UNY'],
   ['2025', 'Personal trainer di Purwokerto, lalu membuat aplikasi XNK Coach']
 ];
 const COACH_SOURCES = [
@@ -241,4 +245,4 @@ const PROGRAM_PAGES = {
 // Other words people type for the same service. Shown once per keyword page as a plain sentence.
 const ALIASES = 'Dikenal juga sebagai PT gym, coach gym, pelatih gym, pelatih fitness, atau private trainer.';
 
-module.exports = { HOME, PROGRAM_PAGES, ALIASES, TRUST_FAQ, CITIES, WHY, STEPS, PROGRAM_TEXT, ONLINE, COACH_FULL_NAME, COACH_BIO, COACH_YEARS, COACH_SOURCES };
+module.exports = { HOME, PROGRAM_PAGES, ALIASES, TRUST_FAQ, CITIES, WHY, STEPS, PROGRAM_TEXT, ONLINE, COACH_FULL_NAME, COACH_BIO, COACH_YEARS, COACH_RECORD, COACH_CERTS, COACH_SOURCES };

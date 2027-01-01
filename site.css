@@ -222,6 +222,7 @@ ul, ol { padding: 0; list-style: none; }
 .step h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
 .step p { color: var(--ink-2); font-size: 15px; }
 .sec-paket .price-list { margin: 8px 0 0; max-width: 760px; font-size: 16px; }
+.price-list + .prose { margin-top: 24px; }
 .sources + .links-row { margin-top: 18px; }
 .links-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .links-row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; }

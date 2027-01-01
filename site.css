@@ -222,6 +222,8 @@ ul, ol { padding: 0; list-style: none; }
 .step h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
 .step p { color: var(--ink-2); font-size: 15px; }
 .sec-paket .price-list { margin: 8px 0 0; max-width: 760px; font-size: 16px; }
+.price-list + .prose { margin-top: 24px; }
+.sources + .links-row { margin-top: 18px; }
 .links-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .links-row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; }
 .links-row a:hover { background: var(--ink); color: #fff; }
@@ -294,3 +296,13 @@ ul, ol { padding: 0; list-style: none; }
 .lead + .links-row { margin-top: 24px; }
 /* Desktop sempit (1024–1279px): menu lebih rapat supaya tombol "Sudah member?" tetap muat */
 @media (min-width: 1024px) and (max-width: 1279.98px) { .nav { gap: 12px; } .nav-links { gap: 0; } .nav-link { padding: 10px 8px; font-size: 13px; } .nav-link::after { left: 8px; right: 8px; } }
+
+/* ---------- /tentang/ : foto dan tahun ---------- */
+.about { display: grid; gap: 32px; align-items: end; }
+.about-ph { background: var(--paper); border-radius: var(--r-lg); overflow: hidden; }
+.about-ph img { width: 100%; max-width: 420px; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 8%; margin: 0 auto; }
+.years { margin: 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.years div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 20px; }
+.years dt { font-family: var(--display); font-size: 34px; line-height: 1; }
+.years dd { margin: 8px 0 0; color: var(--ink-2); }
+@media (min-width: 768px) { .about { grid-template-columns: 1.3fr 1fr; } .years { grid-template-columns: repeat(4, 1fr); } }

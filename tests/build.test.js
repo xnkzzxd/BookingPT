@@ -179,15 +179,27 @@ test('coach: bio and both source links on city, online and home pages; Person JS
     const h = out[f];
     assert.ok(h.includes('Universitas Jenderal Soedirman'), f);
     assert.ok(h.includes('href="https://old.unsoed.ac.id/id/delegasi-unsoed-raih-prestasi-senam-virtual-2023"'), f);
-    assert.ok(h.includes('href="https://jateng.antaranews.co/berita/487353/mahaiswa-unsoed-purwokerto-raih-prestasi-senam-virtual-2023"'), f);
+    assert.ok(h.includes('href="https://jateng.antaranews.com/berita/487353/mahaiswa-unsoed-purwokerto-raih-prestasi-senam-virtual-2023"'), f);
     assert.ok(!/alumnus|alumni(?! )/i.test(decode(h.replace(/<script[\s\S]*?<\/script>/g, ''))), 'no unconfirmed alumnus claim in visible text: ' + f);
   }
   const person = jsonLd(out['index.html']).find(b => b['@type'] === 'ProfessionalService').founder;
   assert.equal(person.legalName, 'Yandura Jizdan Hasya Husnayain');
   assert.equal(person.alumniOf.name, 'Universitas Jenderal Soedirman');
-  assert.match(person.award, /Juara 2 Senam Virtual UMPP 2023/);
+  assert.ok(person.award.some(a => /Juara 2 Senam Virtual UMPP 2023/.test(a)));
+  assert.ok(person.award.includes('Juara nasional pencak silat'));
   assert.equal(person.subjectOf.length, 2);
   assert.ok(person.sameAs.includes('https://www.instagram.com/jiz.dan/'));
+});
+
+test('/tentang/ is the page for the coach\'s name: title, photo, years, full name once, both ways to the app maker page', () => {
+  const h = build({ index: INDEX, paket: PAKET, kelas: [], lokasi: {} })['tentang/index.html'];
+  const text = decode(h.replace(/<script[\s\S]*?<\/script>/g, ''));
+  assert.ok(h.includes('<title>Coach Yandura Jizdan, Personal Trainer Purwokerto</title>') && h.includes('<h1 class="h2">Coach Yandura Jizdan</h1>'));
+  assert.equal(text.split('Yandura Jizdan Hasya Husnayain').length - 1, 1, 'full name once');
+  assert.ok(h.includes('href="https://xnkcoach.id/tentang/yandura-jizdan/"') && h.includes('href="https://www.instagram.com/jiz.dan/"') && h.includes('href="https://book.xnkbooking.my.id/"'));
+  const src = h.match(/<img src="\/([^"]+)" width/)[1];
+  assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src);
+  assert.equal(jsonLd(h).find(b => b['@type'] === 'ProfilePage').mainEntity['@id'], 'https://xnkbooking.my.id/#coach');
 });
 
 test('home: visible keyword section under the iframe, real text, links resolve, nothing hidden', () => {
@@ -251,7 +263,7 @@ test('trust FAQ: answered on /tentang/ and the home page, same text in FAQPage J
     const q = faq.mainEntity.find(x => x.name === 'Apakah xnkbooking.my.id resmi dan aman?');
     assert.ok(q, f);
     assert.ok(decode(h).includes(q.acceptedAnswer.text), f + ': answer visible on page');
-    assert.ok(q.acceptedAnswer.text.includes('Yandura Jizdan Hasya Husnayain') && q.acceptedAnswer.text.includes('tidak memproses pembayaran'));
+    assert.ok(q.acceptedAnswer.text.includes('Coach Yandura Jizdan') && q.acceptedAnswer.text.includes('tidak memproses pembayaran'));
     assert.ok(!/threads|penipu|scam/i.test(q.acceptedAnswer.text), 'no mention of third-party threads or accusations');
   }
   assert.ok(out['llms.txt'].includes('## Verifikasi') && out['llms.txt'].includes('old.unsoed.ac.id'));

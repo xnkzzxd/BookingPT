@@ -8,7 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { CITIES, WHY, STEPS, PROGRAM_TEXT, ONLINE, HOME, PROGRAM_PAGES, ALIASES, COACH_FULL_NAME, COACH_BIO, COACH_SOURCES, TRUST_FAQ } = require('./seo-content.js');
+const { CITIES, WHY, STEPS, PROGRAM_TEXT, ONLINE, HOME, PROGRAM_PAGES, ALIASES, COACH_FULL_NAME, COACH_BIO, COACH_YEARS, COACH_SOURCES, TRUST_FAQ } = require('./seo-content.js');
 
 const ROOT = path.join(__dirname, '..');
 const BASE = 'https://xnkbooking.my.id';
@@ -36,6 +36,8 @@ const FAQ = [
   ['Apakah ada sesi trial?', 'Ada! Kami menyediakan 1 sesi trial gratis untuk kamu yang ingin merasakan latihan bersama coach sebelum memutuskan. Klik "Mulai Sekarang" untuk menjadwalkan trial.']
 ];
 const INSTAGRAM = 'https://www.instagram.com/jiz.dan/';
+// The same person as the maker of the app (XNK repo, platform/tools/build-kota.js); that page links back here.
+const MAKER_URL = 'https://xnkcoach.id/tentang/yandura-jizdan/';
 const PROGRAMS = ['Fat Loss', 'Muscle Building', 'Strength & Conditioning', 'Sports Performance'];
 const PROGRAM_SLUG = {};
 Object.keys(PROGRAM_PAGES).forEach(k => { PROGRAM_SLUG[PROGRAM_PAGES[k].name] = k; });
@@ -135,8 +137,8 @@ function businessLd(paket, kelas, lokasi) {
     description: 'Personal trainer (PT gym, coach gym) berbasis sport science di Purwokerto, Banyumas & Banjarnegara: latihan di gym, ke rumah, atau online. Fat loss, muscle building, strength & conditioning, sports performance. 1 sesi trial gratis.',
     areaServed: SERVED.map(areaLd), inLanguage: 'id', priceRange: 'Rp', keywords: KEYWORDS,
     founder: {
-      '@type': 'Person', '@id': BASE + '/#coach', name: COACH, legalName: COACH_FULL_NAME, alternateName: [COACH, 'Jizdan'], jobTitle: 'Personal Trainer',
-      knowsAbout: PROGRAMS.concat(['Personal training', 'Latihan beban', 'Penurunan berat badan', 'Pencak silat', 'Pendidikan jasmani']), sameAs: [INSTAGRAM],
+      '@type': 'Person', '@id': BASE + '/#coach', name: 'Yandura Jizdan', legalName: COACH_FULL_NAME, alternateName: ['Coach Yandura Jizdan', COACH, 'Jizdan'], jobTitle: 'Personal Trainer', url: BASE + '/tentang/', image: BASE + '/img/hero-normal.webp',
+      knowsAbout: PROGRAMS.concat(['Personal training', 'Latihan beban', 'Penurunan berat badan', 'Pencak silat', 'Pendidikan jasmani']), sameAs: [INSTAGRAM, MAKER_URL],
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Jenderal Soedirman', sameAs: 'https://www.unsoed.ac.id/' },
       award: 'Juara 2 Senam Virtual UMPP 2023, kategori grup putra (aerobik lagu bebas)',
       subjectOf: COACH_SOURCES.map(x => ({ '@type': 'WebPage', name: x.name, url: x.url }))
@@ -378,10 +380,10 @@ function ctaBand(text) {
   return '<section class="sec sec-cta"><div class="wrap"><h2 class="h2">' + text + '</h2><div class="hero-actions"><a class="btn btn-light" href="' + BOOK_URL + '">Booking trial gratis' + ARROW + '</a>' +
     '<a class="btn btn-ghost" href="' + waLink('Halo Coach Jizdan, saya mau tanya program personal training.') + '" rel="noopener">Tanya via WhatsApp</a></div></div></section>';
 }
-function coachBlock() {
-  return '<section class="sec sec-paket"><div class="wrap"><p class="eyebrow">Tentang coach</p><h2 class="h2 h2-sm">Coach Jizdan, personal trainer ' + areasText(AREAS, true) + '</h2>' +
+function coachBlock(eyebrow, title, extra, links) {
+  return '<section class="sec sec-paket"><div class="wrap"><p class="eyebrow">' + (eyebrow || 'Tentang coach') + '</p><h2 class="h2 h2-sm">' + (title || 'Coach Jizdan, personal trainer ' + areasText(AREAS, true)) + '</h2>' + (extra || '') +
     '<div class="prose">' + COACH_BIO.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>' +
-    '<p class="sources">Sumber: ' + COACH_SOURCES.map(x => '<a href="' + x.url + '" rel="noopener">' + esc(x.name) + '</a>').join(' · ') + '</p></div></section>';
+    '<p class="sources">Sumber: ' + COACH_SOURCES.map(x => '<a href="' + x.url + '" rel="noopener">' + esc(x.name) + '</a>').join(' · ') + '</p>' + (links || '') + '</div></section>';
 }
 function otherLinks(currentKey) {
   const links = Object.keys(CITIES).filter(k => k !== currentKey).map(k => '<a href="/' + CITIES[k].slug + '/">Personal trainer ' + CITIES[k].nama + '</a>');
@@ -507,9 +509,12 @@ function buildTentang(paket, kelas) {
     '<p><b>Banjarnegara:</b> layanan berupa area layanan (tanpa alamat tetap). Hubungi coach lewat WhatsApp untuk mengatur lokasi dan jadwal.</p>' +
     '<p><b>Ke rumah:</b> coach juga datang ke rumah di ' + esc(areasText(HOME.areas)) + '. <a href="/' + HOME.slug + '/">Personal trainer ke rumah</a>.</p></div>';
   const body =
-    '<section class="sec sec-hero"><div class="wrap"><p class="eyebrow">Tentang</p><h1 class="h2">Tentang Coach Jizdan &amp; XNK Personal Training</h1>' +
-    '<p class="lead">Halaman ini menjelaskan siapa di balik xnkbooking.my.id, di mana kami melatih, bagaimana pembayaran bekerja, dan apa yang tidak pernah kami minta darimu.</p></div></section>' +
-    coachBlock() +
+    '<section class="sec sec-hero"><div class="wrap about"><div><p class="eyebrow">Personal trainer ' + esc(AREAS[0]) + '</p><h1 class="h2">Coach Yandura Jizdan</h1>' +
+    '<p class="lead">Personal trainer di ' + areasText(AREAS, true) + ': di gym, ke rumah, atau online. Klien memanggilnya Coach Jizdan.</p>' +
+    '<div class="hero-actions"><a class="btn btn-dark" href="' + BOOK_URL + '">Booking trial gratis' + ARROW + '</a><a class="btn btn-line" href="/harga/">Lihat harga</a></div></div>' +
+    '<figure class="about-ph"><img src="/img/hero-cutout.webp" width="795" height="1041" alt="Coach Yandura Jizdan, personal trainer Purwokerto"></figure></div></section>' +
+    coachBlock('Pengalaman', 'Dari atlet ke personal trainer', '<dl class="years">' + COACH_YEARS.map(y => '<div><dt>' + y[0] + '</dt><dd>' + esc(y[1]) + '</dd></div>').join('') + '</dl>',
+      '<p class="links-row"><a href="' + MAKER_URL + '">Coach Yandura Jizdan, pembuat XNK Coach</a><a href="' + INSTAGRAM + '" rel="noopener">Instagram @jiz.dan</a></p>') +
     '<section class="sec sec-paket"><div class="wrap"><p class="eyebrow">Lokasi</p><h2 class="h2 h2-sm">Di mana latihan berlangsung</h2>' + where + '</div></section>' +
     '<section class="sec sec-paket"><div class="wrap"><p class="eyebrow">Kontak</p><h2 class="h2 h2-sm">Hubungi langsung</h2><div class="prose">' +
     '<p>WhatsApp: <a href="' + waLink('Halo Coach Jizdan, saya mau tanya program personal training.') + '" rel="noopener">+62 882-2125-4305</a></p>' +
@@ -522,9 +527,9 @@ function buildTentang(paket, kelas) {
     '<p class="sources">Lihat juga <a href="/privasi/">kebijakan privasi</a>. Menemukan sesuatu yang mencurigakan atas nama kami? Beri tahu lewat WhatsApp di atas.</p></div></section>' +
     ctaBand('Ada pertanyaan? Tanya langsung');
   return page({
-    title: 'Tentang Coach Jizdan & XNK Personal Training', description: 'Siapa di balik xnkbooking.my.id: Coach Jizdan, personal trainer di Purwokerto, Banyumas, dan Banjarnegara. Lokasi, kontak, cara pembayaran, dan yang tidak pernah kami minta.',
+    title: 'Coach Yandura Jizdan, Personal Trainer Purwokerto', description: 'Coach Yandura Jizdan, personal trainer di Purwokerto, Banyumas, dan Banjarnegara. Pengalaman, tempat latihan, harga, kontak, dan booking trial gratis.',
     url: url, index: true, current: 'tentang', showKelas: kelas.length > 0, body: body,
-    ld: [businessLd(paket, kelas), { '@context': 'https://schema.org', '@type': 'AboutPage', url: url, name: 'Tentang XNK Personal Training', about: { '@id': BASE + '/#business' }, inLanguage: 'id' }, faqLd(TRUST_FAQ), breadcrumbLd('Tentang', url)]
+    ld: [businessLd(paket, kelas), { '@context': 'https://schema.org', '@type': 'ProfilePage', url: url, name: 'Coach Yandura Jizdan', mainEntity: { '@id': BASE + '/#coach' }, about: { '@id': BASE + '/#business' }, inLanguage: 'id' }, faqLd(TRUST_FAQ), breadcrumbLd('Coach Yandura Jizdan', url)]
   });
 }
 
@@ -636,7 +641,7 @@ function buildLlms(paket, kelas) {
       '- [Personal Trainer Online](' + BASE + '/' + ONLINE.slug + '/): latihan online dari ' + areasText(AREAS) + ', atau kota lain'])
     .concat(Object.keys(PROGRAM_PAGES).map(k => '- [Program ' + PROGRAM_PAGES[k].name + '](' + BASE + '/program/' + k + '/): ' + PROGRAM_TEXT[PROGRAM_PAGES[k].name]))
     .concat([
-      '- [Tentang](' + BASE + '/tentang/): siapa di balik situs ini, lokasi, kontak, cara pembayaran',
+      '- [Coach Yandura Jizdan](' + BASE + '/tentang/): pengalaman coach, lokasi, kontak, cara pembayaran',
       '- [Kebijakan privasi](' + BASE + '/privasi/): data yang dikumpulkan dan hak pengguna']);
   if (kelas.length) lines.push('- [Kelas](' + BASE + '/kelas/): jadwal dan harga kelas');
   lines.push('- [Booking klien](' + BOOK_URL + '): login dengan nomor WhatsApp dan booking sesi', '');
@@ -654,7 +659,7 @@ function buildLlms(paket, kelas) {
     lines.push('');
   }
   lines.push('## Verifikasi', '',
-    '- Pemilik: ' + COACH_FULL_NAME + ' (' + COACH + '), personal trainer di ' + areasText(AREAS) + '. Instagram: ' + INSTAGRAM,
+    '- Pemilik: Coach Yandura Jizdan (' + COACH_FULL_NAME + '), personal trainer di ' + areasText(AREAS) + '. Instagram: ' + INSTAGRAM,
     '- Situs ini tidak memproses pembayaran dan tidak meminta kata sandi, PIN, OTP, atau data kartu.');
   COACH_SOURCES.forEach(x => lines.push('- Sumber: [' + x.name + '](' + x.url + ')'));
   lines.push('');
